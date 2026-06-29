@@ -1,0 +1,138 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 84px;
+  padding-bottom: calc(var(--space-xl) + 32px);
+  isolation: isolate;
+}
+
+.blobOne,
+.blobTwo {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  z-index: -1;
+  will-change: transform;
+}
+
+.blobOne {
+  width: 46vw;
+  height: 46vw;
+  top: -14%;
+  right: -10%;
+  background: radial-gradient(circle at 30% 30%, var(--color-accent) 0%, transparent 70%);
+  opacity: 0.28;
+}
+
+.blobTwo {
+  width: 34vw;
+  height: 34vw;
+  bottom: -10%;
+  left: -8%;
+  background: radial-gradient(circle at 50% 50%, #4d5bd1 0%, transparent 70%);
+  opacity: 0.18;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+  pointer-events: none;
+}
+
+.content {
+  width: 100%;
+  padding-block: var(--space-lg) var(--space-md);
+}
+
+.eyebrow {
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+  margin-bottom: var(--space-sm);
+}
+
+.headline {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 4.8vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-sm);
+}
+
+.headlineInner {
+  position: relative;
+  z-index: 1;
+  color: var(--color-text);
+}
+
+.echoLine {
+  position: relative;
+}
+
+.echo {
+  position: absolute;
+  left: 0.3em;
+  top: -0.55em;
+  z-index: 0;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-accent);
+  opacity: 0.5;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.bottomRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.subtitle {
+  max-width: 36ch;
+  font-size: var(--fs-body-lg);
+  color: var(--color-text-dim);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: var(--space-md);
+  left: var(--container-pad);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-small);
+  color: var(--color-text-faint);
+  letter-spacing: 0.05em;
+  z-index: 2;
+}
+
+@media (min-width: 760px) {
+  .bottomRow {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+}
+
+@media (max-width: 640px) {
+  .echo {
+    display: none;
+  }
+}

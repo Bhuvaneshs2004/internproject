@@ -1,0 +1,9 @@
+.lineWrap {
+  overflow: hidden;
+  display: block;
+}
+
+.line {
+  display: inline-block;
+  will-change: transform;
+}
